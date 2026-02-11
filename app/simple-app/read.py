@@ -24,7 +24,7 @@ client = ConfidentialLedgerClient(LEDGER_URI, credential=credential, ledger_cert
 
 
 # Assume we kept the transaction ID from the write step
-txn_id = 2.43
+txn_id = "REPLACE_WITH_TRANSACTION_ID_FROM_WRITE_STEP"
 
 # Read the entry back from the ledger
 read_result = client.get_ledger_entry(txn_id)
