@@ -1,0 +1,15 @@
+.azure
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.log
+.DS_Store
+.idea
+.vscode
+*.pem
+# Ignore the .env file if it exists
+.env
