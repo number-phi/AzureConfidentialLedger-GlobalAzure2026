@@ -14,7 +14,7 @@ IDENTITY_URL = "https://identity.confidential-ledger.core.azure.com"
 
 credential = DefaultAzureCredential()
 
-identity_client = ConfidentialLedgerCertificateClient(IDENTITY_URL)
+identity_client = ConfidentialLedgerCertificateClient()
 network_identity = identity_client.get_ledger_identity(ledger_id=LEDGER_NAME)
 
 ledger_tls_cert_file_name = "networkcert.pem"

@@ -13,3 +13,5 @@ __pycache__
 *.pem
 # Ignore the .env file if it exists
 .env
+app/simple-app/*.json
+app/simple-app/*.docx
