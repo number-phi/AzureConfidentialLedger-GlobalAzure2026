@@ -38,3 +38,4 @@ entry = client.create_ledger_entry(entry_content)
 print("Entry written!")
 print(f"Transaction ID: {entry['transactionId']}")
 print(f"Collection ID: {entry['collectionId']}")
+
