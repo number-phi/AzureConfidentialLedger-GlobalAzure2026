@@ -8,7 +8,8 @@ This demo showcases how to use Azure Confidential Ledger to store and retrieve t
 Azure Confidential Ledger provides a tamper-proof, blockchain-backed service for storing sensitive data with cryptographic integrity guarantees. This demo includes:
 
 - Infrastructure as Code (IaC) using Bicep templates
-- A Python application that writes audit entries to the ledger
+- Python applications for writing and reading audit entries
+- File storage and integrity verification capabilities
 - A reader script to retrieve and verify stored entries
 
 ## Architecture
@@ -47,7 +48,7 @@ Azure Confidential Ledger provides a tamper-proof, blockchain-backed service for
 
 1. **Write an Audit Entry**:
    ```bash
-   python main.py
+   python write.py
    ```
    This writes a sample patient record access event to the ledger.
 
@@ -62,12 +63,26 @@ Azure Confidential Ledger provides a tamper-proof, blockchain-backed service for
    ```
    This retrieves and displays a previously written entry.
 
+4. **Write a File to the Ledger**:
+   ```bash
+   python write-file.py
+   ```
+   This demonstrates writing a file (like employmentcontract.docx) to the ledger.
+
+5. **Check a File Against the Ledger**:
+   ```bash
+   python check-file.py
+   ```
+   This verifies the integrity of a file stored in the ledger.
+
 ## Key Concepts Demonstrated
 
 - **Ledger Certificate Retrieval**: Automatically fetching the ledger's TLS certificate for secure communication
 - **Entry Creation**: Writing structured audit data with cryptographic integrity
 - **Entry Retrieval**: Reading back entries with verification of authenticity
-- **Data Structure**: Storing JSON data as immutable ledger entries
+- **File Storage**: Storing binary files (like documents) as immutable ledger entries
+- **File Integrity Verification**: Checking file hashes against ledger-stored values
+- **Data Structure**: Storing JSON data and binary files as immutable ledger entries
 
 ## Security Features
 
@@ -80,13 +95,13 @@ Azure Confidential Ledger provides a tamper-proof, blockchain-backed service for
 
 ```
 ├── azure.yaml              # Azure Developer CLI configuration
-├── main.ps1                # PowerShell deployment script
-├── parameters.json         # Deployment parameters
 ├── README.md               # This file
 ├── app/
 │   └── simple-app/
-│       ├── main.py         # Write audit entries
-│       └── read.py         # Read audit entries
+│       ├── check-file.py   # Verify file integrity against ledger
+│       ├── read.py         # Read audit entries from ledger
+│       ├── write-file.py   # Write files to the ledger
+│       └── write.py        # Write audit entries to ledger
 └── infra/
     ├── ledger.bicep        # Ledger-specific resources
     └── main.bicep          # Main infrastructure template
